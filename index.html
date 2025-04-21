@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noctua Linea | 艺术作品集</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<script>tailwind.config={theme:{extend:{colors:{primary:'#445267',secondary:'#a8d8e2'},borderRadius:{'none':'0px','sm':'4px',DEFAULT:'8px','md':'12px','lg':'16px','xl':'20px','2xl':'24px','3xl':'32px','full':'9999px','button':'8px'}}}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css" rel="stylesheet">
+<style>
+:where([class^="ri-"])::before { content: "\f3c2"; }
+body {
+font-family: 'Inter', sans-serif;
+background-color: #ffffff;
+color: #2c3e50;
+overflow-x: hidden;
+}
+.eb-garamond {
+font-family: 'EB Garamond', serif;
+}
+.ripple-background {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+pointer-events: none;
+z-index: -1;
+}
+.lunar-nav {
+position: fixed;
+bottom: 2rem;
+right: 2rem;
+width: 120px;
+height: 120px;
+z-index: 50;
+}
+.lunar-phase {
+position: absolute;
+width: 30px;
+height: 30px;
+border-radius: 50%;
+background: #f4f6f8;
+border: 2px solid #a8d8e2;
+cursor: pointer;
+transition: all 0.3s ease;
+}
+.lunar-phase:hover {
+transform: scale(1.2);
+background: #a8d8e2;
+}
+.lunar-phase.active {
+background: #445267;
+border-color: #445267;
+}
+.lunar-phase:nth-child(1) { top: 0; left: 50%; transform: translateX(-50%); }
+.lunar-phase:nth-child(2) { top: 25%; right: 0; }
+.lunar-phase:nth-child(3) { bottom: 0; left: 50%; transform: translateX(-50%); }
+.lunar-phase:nth-child(4) { top: 25%; left: 0; }
+.lunar-phase:nth-child(5) { top: 50%; left: 50%; transform: translate(-50%, -50%); }
+.lunar-phase:hover:nth-child(1) { transform: translateX(-50%) scale(1.2); }
+.lunar-phase:hover:nth-child(3) { transform: translateX(-50%) scale(1.2); }
+.lunar-phase:hover:nth-child(5) { transform: translate(-50%, -50%) scale(1.2); }
+.lunar-tooltip {
+position: absolute;
+background: rgba(255, 255, 255, 0.9);
+padding: 0.5rem 1rem;
+border-radius: 4px;
+font-size: 0.75rem;
+white-space: nowrap;
+opacity: 0;
+pointer-events: none;
+transition: opacity 0.3s ease;
+box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+.lunar-phase:hover .lunar-tooltip {
+opacity: 1;
+}
+.artwork-container {
+min-height: 100vh;
+display: flex;
+align-items: center;
+padding: 4rem 0;
+}
+.artwork-image {
+box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+transition: all 0.8s ease;
+opacity: 0;
+transform: translateY(20px);
+}
+.artwork-image.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.artwork-text {
+opacity: 0;
+transform: translateX(-20px);
+transition: all 0.8s ease;
+}
+.artwork-text.visible {
+opacity: 1;
+transform: translateX(0);
+}
+.fade-in {
+opacity: 0;
+transform: translateY(20px);
+transition: all 1.2s ease;
+}
+.fade-in.visible {
+opacity: 1;
+transform: translateY(0);
+}
+.ripple {
+position: absolute;
+border-radius: 50%;
+background: rgba(168, 216, 226, 0.1);
+transform: scale(0);
+animation: ripple 2s linear infinite;
+pointer-events: none;
+}
+@keyframes ripple {
+to {
+transform: scale(4);
+opacity: 0;
+}
+}
+.moon-divider {
+display: inline-block;
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: #f4f6f8;
+border: 1px solid #a8d8e2;
+margin: 0 0.5rem;
+}
+.concept-image {
+opacity: 0;
+transform: scale(0.95);
+transition: all 1s ease;
+}
+.concept-image.visible {
+opacity: 1;
+transform: scale(1);
+}
+.concept-text {
+opacity: 0;
+transform: translateY(20px);
+transition: all 1s ease;
+}
+.concept-text.visible {
+opacity: 1;
+transform: translateY(0);
+}
+input:focus {
+outline: none;
+}
+</style>
+</head>
+<body>
+<!-- 首页 / 仪式式入口 -->
+<section id="home" class="min-h-screen flex items-center justify-center relative overflow-hidden">
+<div class="ripple-background" id="rippleBackground"></div>
+<div class="text-center z-10 px-4">
+<h1 class="eb-garamond text-6xl md:text-8xl tracking-wider text-primary mb-6 fade-in">NOCTUA LINEA</h1>
+<p class="eb-garamond text-xl md:text-2xl italic text-secondary mb-12 fade-in">A line is not drawn but dreamt.</p>
+<div class="fade-in">
+<a href="#concept" class="inline-block mt-8 opacity-70 hover:opacity-100 transition-opacity">
+<span class="block text-sm text-primary mb-2">向下滚动</span>
+<i class="ri-arrow-down-line ri-xl"></i>
+</a>
+</div>
+</div>
+</section>
+<!-- 概念页 / Philosophy -->
+<section id="concept" class="py-24 px-4 md:px-8 max-w-7xl mx-auto">
+<div class="mb-20 text-center">
+<h2 class="eb-garamond text-4xl md:text-5xl text-primary mb-6 fade-in">Philosophy</h2>
+<p class="eb-garamond text-xl italic text-secondary max-w-2xl mx-auto fade-in">在非显象之中构成的月性图式</p>
+</div>
+<div class="grid md:grid-cols-2 gap-16 mb-20">
+<div class="concept-text">
+<h3 class="eb-garamond text-2xl mb-4">月体空间</h3>
+<p class="leading-relaxed mb-6">作品标题如 Lunæ Voces Silent、Forma Lunæ 等，均援引拉丁语义结构，但并不承担命名之义，而更像是图像—概念的折光面（refraction surface）。它们拒绝被单一解读，反而诱发一种"观看的漂移"，观者被迫在语义与图像之间滑动，进而抵达某种类似海德格尔所言"世界的诗性开启"。</p>
+<div class="flex items-center">
+<span class="moon-divider"></span>
+</div>
+</div>
+<div class="concept-image">
+<img src="https://readdy.ai/api/search-image?query=ethereal%20blue%20pencil%20drawing%20with%20moon%20motifs%2C%20delicate%20lines%20showing%20lunar%20phases%2C%20white%20paper%20texture%20visible%2C%20minimalist%20composition%20with%20subtle%20blue%20shading%2C%20fine%20art%20drawing%20style%2C%20high%20detail&width=600&height=400&seq=1&orientation=landscape" alt="月体空间概念图" class="w-full h-auto object-cover rounded shadow-md">
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-16 mb-20">
+<div class="concept-image order-2 md:order-1">
+<img src="https://readdy.ai/api/search-image?query=blue%20pencil%20drawing%20of%20sun%20and%20moon%20in%20cosmic%20dance%2C%20celestial%20bodies%20with%20delicate%20rays%20and%20phases%2C%20minimalist%20composition%20with%20flowing%20lines%20connecting%20them%2C%20white%20paper%20background%2C%20fine%20art%20drawing%20style%20with%20meticulous%20detail&width=600&height=400&seq=2&orientation=landscape" alt="象征残响与语义折光概念图" class="w-full h-auto object-cover rounded shadow-md">
+</div>
+<div class="concept-text order-1 md:order-2">
+<h3 class="eb-garamond text-2xl mb-4">象征残响与语义折光</h3>
+<p class="leading-relaxed mb-6">在哲学上，这组作品呼应了梅洛-庞蒂关于可见性（la visibilité）的非决定性论述。作品中的月、花萼、潮汐、植物、裂缝、反射等意象，并不提供直接的视觉确认，而构成一种现象学的回避结构（structure of retreat），其意图并非让"某物被看见"，而是让"看本身成为事件"。</p>
+<div class="flex items-center">
+<span class="moon-divider"></span>
+</div>
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-16 mb-20">
+<div class="concept-text">
+<h3 class="eb-garamond text-2xl mb-4">观看的慢性哲学</h3>
+<p class="leading-relaxed mb-6">Noctua Linea 是一组关于"慢性知觉"、"女性月体性"（lunar corporeality）以及"不可现形态"的视觉研究。它不在于所指，而在于如何被凝视、如何被延迟认知、如何在不确定中展开沉默的意味场。</p>
+<div class="flex items-center">
+<span class="moon-divider"></span>
+</div>
+</div>
+<div class="concept-image">
+<img src="https://readdy.ai/api/search-image?query=blue%20pencil%20drawing%20showing%20abstract%20flowing%20water%20patterns%2C%20minimal%20composition%20with%20white%20negative%20space%2C%20delicate%20line%20work%2C%20subtle%20blue%20gradients%2C%20contemplative%20mood%2C%20fine%20art%20drawing%20style&width=600&height=400&seq=3&orientation=landscape" alt="观看的慢性哲学概念图" class="w-full h-auto object-cover rounded shadow-md">
+</div>
+</div>
+<div class="grid md:grid-cols-2 gap-16">
+<div class="concept-image order-2 md:order-1">
+<img src="https://readdy.ai/api/search-image?query=blue%20pencil%20drawing%20showing%20botanical%20elements%20and%20circular%20patterns%2C%20delicate%20line%20work%20with%20subtle%20blue%20shading%2C%20white%20paper%20background%2C%20spiritual%20and%20meditative%20quality%2C%20fine%20art%20drawing%20style&width=600&height=400&seq=4&orientation=landscape" alt="绘画与非语义的召唤概念图" class="w-full h-auto object-cover rounded shadow-md">
+</div>
+<div class="concept-text order-1 md:order-2">
+<h3 class="eb-garamond text-2xl mb-4">绘画与非语义的召唤</h3>
+<p class="leading-relaxed mb-6">从图像阅读到仪式接收，Noctua Linea 并不诉诸"观看"本身，而是建立一种仪式性接收结构（ritual reception structure）。它不要求被理解，而要求被驻足；不请求注解，而请求停顿。正如维尔赫姆·弗吕瑟（Vilém Flusser）所言："图像不是被解码的文本，而是凝固的魔法。"——其意图不是表达，而是保持一种"开放的不可译性"。</p>
+</div>
+</div>
+</section>
+<!-- 作品展示页 / Works -->
+<section id="works" class="py-16">
+<div class="mb-20 text-center">
+<h2 class="eb-garamond text-4xl md:text-5xl text-primary mb-6 fade-in">Works</h2>
+<p class="eb-garamond text-xl italic text-secondary max-w-2xl mx-auto fade-in">一个既非昼也非夜、既非形象也非抽象的临界地带</p>
+</div>
+<div class="artwork-container" id="artwork1">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center">
+<div class="md:w-1/3 mb-10 md:mb-0 md:pr-12 artwork-text">
+<h3 class="eb-garamond text-3xl mb-3">Moon Does Not Reflect Itself</h3>
+<p class="eb-garamond text-lg italic text-secondary mb-6">不发光，不遮掩，也从未被看见。</p>
+</div>
+<div class="md:w-2/3 artwork-image">
+<img src="https://static.readdy.ai/image/d95aea3c15b302572989dbf8985d6545/0cc9c3a200b892bf7a123f731ea7cdeb.jpeg" alt="Moon Does Not Reflect Itself" class="w-full h-auto object-cover rounded shadow-lg">
+</div>
+</div>
+</div>
+<div class="artwork-container" id="artwork2">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center">
+<div class="md:w-1/3 mb-10 md:mb-0 md:pr-12 artwork-text">
+<h3 class="eb-garamond text-3xl mb-3">Among Leaves, the Tide Sleeps</h3>
+<p class="eb-garamond text-lg italic text-secondary mb-6">一棵树将潮汐藏在根部，月亮来回探望，等待从未说出口。</p>
+</div>
+<div class="md:w-2/3 artwork-image">
+<img src="https://static.readdy.ai/image/d95aea3c15b302572989dbf8985d6545/334a146933a49d5c5a9cd13885ba811e.jpeg" alt="Among Leaves, the Tide Sleeps" class="w-full h-auto object-cover rounded shadow-lg">
+</div>
+</div>
+</div>
+<div class="artwork-container" id="artwork3">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center">
+<div class="md:w-1/3 mb-10 md:mb-0 md:pr-12 artwork-text">
+<h3 class="eb-garamond text-3xl mb-3">Lunæ Voces Silent</h3>
+<p class="eb-garamond text-lg italic text-secondary mb-6">不曾惊动草的呼吸，风说不出名字，只留下朝向。</p>
+</div>
+<div class="md:w-2/3 artwork-image">
+<img src="https://static.readdy.ai/image/d95aea3c15b302572989dbf8985d6545/0e9ef8c382c396c3aa50729ee3ddbfd5.jpeg" alt="Lunæ Voces Silent" class="w-full h-auto object-cover rounded shadow-lg">
+</div>
+</div>
+</div>
+<div class="artwork-container" id="artwork4">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center">
+<div class="md:w-1/3 mb-10 md:mb-0 md:pr-12 artwork-text">
+<h3 class="eb-garamond text-3xl mb-3">Forma Lunæ</h3>
+<p class="eb-garamond text-lg italic text-secondary mb-6">时间拱起又塌陷，是夜的生长？</p>
+</div>
+<div class="md:w-2/3 artwork-image">
+<img src="https://static.readdy.ai/image/d95aea3c15b302572989dbf8985d6545/d0d3b4c11690873728400856594af112.jpeg" alt="Forma Lunæ" class="w-full h-auto object-cover rounded shadow-lg">
+</div>
+</div>
+</div>
+<div class="artwork-container" id="artwork5">
+<div class="max-w-7xl mx-auto px-4 md:px-8 flex flex-col md:flex-row items-center">
+<div class="md:w-1/3 mb-10 md:mb-0 md:pr-12 artwork-text">
+<h3 class="eb-garamond text-3xl mb-3">Within the Circle, All Phases Are One</h3>
+<p class="eb-garamond text-lg italic text-secondary mb-6">盛开的，紧闭的包裹。</p>
+</div>
+<div class="md:w-2/3 artwork-image">
+<img src="https://static.readdy.ai/image/d95aea3c15b302572989dbf8985d6545/ea761137fe23bcca681e8f1814276848.jpeg" alt="Within the Circle, All Phases Are One" class="w-full h-auto object-cover rounded shadow-lg">
+</div>
+</div>
+</div>
+</section>
+<!-- 结尾页 / Exit + About -->
+<section id="about" class="py-32 px-4">
+<div class="max-w-4xl mx-auto text-center mb-32">
+<p class="eb-garamond text-2xl md:text-3xl italic text-primary mb-6 fade-in">"She did not light the night. She simply made it visible."</p>
+</div>
+<div class="max-w-4xl mx-auto">
+<div class="grid md:grid-cols-2 gap-16">
+<div class="fade-in">
+<h3 class="eb-garamond text-2xl mb-6">About the Line</h3>
+<p class="leading-relaxed mb-6">Noctua Linea 延续并转化了19世纪末至20世纪初神秘象征主义（Mystical Symbolism）的视觉语系，在语言逻辑上接近于奥迪隆·雷东（Odilon Redon）的晚期纸上作品，尤其是在处理女性象征、梦境空间与植物—身体之间的形态融合方面。</p>
+<p class="leading-relaxed">线，不是边界，而是显现之间的一次呼吸。在 Noctua Linea 中，每一笔都像在倾听——它并不勾勒形体，而是感知其生成。这些线条来自月的时间性，不属于几何，也不属于动作，而属于一种展开中的本体论：延迟、重复、回响的节奏。它们既非复古，也非叛逆，它们如月光般运行：持续，却从不固着。这个怎么样这个怎么样？呜呜好吧对于设计我超容易破防</p>
+</div>
+<div class="fade-in">
+<h3 class="eb-garamond text-2xl mb-6">About the Voice</h3>
+<p class="leading-relaxed mb-6">整个系列主要限定于冷调蓝—白色谱系，偶尔辅以象征性红（血）、绿（藤）或灰（石），构成一种近似超感官知觉环境（hypersensual chromatic field）。蓝与白的主导使观者的视网膜始终处于一种"未饱和状态"，因此观看本身转化为某种精神性等待过程——这与"月亮不可直视"这一文化象征互为镜像。喂橙你看到这行字了吗看到了吗看到了吗</p>
+<p class="leading-relaxed mb-10">如有意向或合作，请联系：</p>
+<p class="text-primary">好吧如果你没看到就不能说我做的烂了</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 月相导航组件 / Lunar Navigation Wheel -->
+<div class="lunar-nav" style="width: 120px; height: 120px;">
+<div class="lunar-phase" data-target="artwork1" style="width: 30px; height: 30px;">
+<div class="lunar-tooltip" style="bottom: 40px; left: 50%; transform: translateX(-50%);">Moon Does Not Reflect Itself</div>
+</div>
+<div class="lunar-phase" data-target="artwork2" style="width: 30px; height: 30px;">
+<div class="lunar-tooltip" style="left: 40px; top: 50%; transform: translateY(-50%);">Among Leaves, the Tide Sleeps</div>
+</div>
+<div class="lunar-phase" data-target="artwork3" style="width: 30px; height: 30px;">
+<div class="lunar-tooltip" style="top: 40px; left: 50%; transform: translateX(-50%);">Lunæ Voces Silent</div>
+</div>
+<div class="lunar-phase" data-target="artwork4" style="width: 30px; height: 30px;">
+<div class="lunar-tooltip" style="right: 40px; top: 50%; transform: translateY(-50%);">Forma Lunæ</div>
+</div>
+<div class="lunar-phase" data-target="artwork5" style="width: 30px; height: 30px;">
+<div class="lunar-tooltip" style="top: 50%; left: 50%; transform: translate(-50%, -50%);">Within the Circle, All Phases Are One</div>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+// 水波纹效果
+const rippleBackground = document.getElementById('rippleBackground');
+document.addEventListener('mousemove', function(e) {
+if (window.scrollY < window.innerHeight) {
+const ripple = document.createElement('div');
+ripple.className = 'ripple';
+ripple.style.left = e.pageX + 'px';
+ripple.style.top = e.pageY + 'px';
+rippleBackground.appendChild(ripple);
+setTimeout(() => {
+ripple.remove();
+}, 2000);
+}
+});
+// 滚动动画
+const fadeElements = document.querySelectorAll('.fade-in');
+const artworkImages = document.querySelectorAll('.artwork-image');
+const artworkTexts = document.querySelectorAll('.artwork-text');
+const conceptImages = document.querySelectorAll('.concept-image');
+const conceptTexts = document.querySelectorAll('.concept-text');
+const observer = new IntersectionObserver((entries) => {
+entries.forEach(entry => {
+if (entry.isIntersecting) {
+entry.target.classList.add('visible');
+}
+});
+}, { threshold: 0.1 });
+fadeElements.forEach(el => observer.observe(el));
+artworkImages.forEach(el => observer.observe(el));
+artworkTexts.forEach(el => observer.observe(el));
+conceptImages.forEach(el => observer.observe(el));
+conceptTexts.forEach(el => observer.observe(el));
+// 月相导航
+const lunarPhases = document.querySelectorAll('.lunar-phase');
+lunarPhases.forEach(phase => {
+phase.addEventListener('click', function() {
+const targetId = this.getAttribute('data-target');
+const targetElement = document.getElementById(targetId);
+if (targetElement) {
+window.scrollTo({
+top: targetElement.offsetTop,
+behavior: 'smooth'
+});
+lunarPhases.forEach(p => p.classList.remove('active'));
+this.classList.add('active');
+}
+});
+});
+// 滚动监听，更新月相导航状态
+const artworkContainers = document.querySelectorAll('.artwork-container');
+window.addEventListener('scroll', function() {
+const scrollPosition = window.scrollY + window.innerHeight / 2;
+artworkContainers.forEach((container, index) => {
+const containerTop = container.offsetTop;
+const containerBottom = containerTop + container.offsetHeight;
+if (scrollPosition >= containerTop && scrollPosition < containerBottom) {
+lunarPhases.forEach(p => p.classList.remove('active'));
+lunarPhases[index].classList.add('active');
+}
+});
+});
+});
+</script>
+</body>
+</html>
