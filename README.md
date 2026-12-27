@@ -2,7 +2,7 @@
 
 以线条、月相与梦境为主题的数字艺术作品集。
 
-[浏览作品集](https://1111ww2.github.io/76879/)
+[浏览作品集](https://1111ww2.github.io/76879/) · [创作理念](https://1111ww2.github.io/76879/#concept) · [直接看作品](https://1111ww2.github.io/76879/#works)
 
 ## 版本记录
 
